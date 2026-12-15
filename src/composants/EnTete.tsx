@@ -1,17 +1,7 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router';
 import './EnTete.css';
-
-// fonction pour appeler les SVG dans le header
-function Icone({ nom }: { nom: 'menu' | 'x' | 'user' | 'landmark' }) {
-  return (
-    <span
-      aria-hidden="true"
-      className="icone"
-      style={{ maskImage: `url(/${nom}.svg)`, WebkitMaskImage: `url(/${nom}.svg)` }}
-    />
-  );
-}
+import { Icone } from './Icone';
 
 // NavLink ajoute la classe « active » au lien de la page
 function classeLien({ isActive }: { isActive: boolean }) {

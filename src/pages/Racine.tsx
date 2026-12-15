@@ -7,7 +7,7 @@ import { EnTete } from '../composants/EnTete';
 export function Racine() {
   return (
     <>
-    <EnTete />
+      <EnTete />
       <main className="page">
         <Outlet />
       </main>

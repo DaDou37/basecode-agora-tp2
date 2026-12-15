@@ -6,5 +6,5 @@ export function Accueil() {
         <h1>Agora</h1>
       </main>
     </>
-);
+  );
 }

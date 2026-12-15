@@ -20,7 +20,7 @@ export type Equipement =
   | 'SCENE'
   | 'CUISINE'
   | 'VIDEOPROJECTEUR'
-  | ' SONORISATION'
+  | 'SONORISATION'
   | 'PMR'
   | 'PARKING'
   | 'WIFI'

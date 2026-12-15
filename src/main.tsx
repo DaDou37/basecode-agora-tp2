@@ -23,9 +23,9 @@ createRoot(document.getElementById('root')!).render(
     <QueryClientProvider client={queryClient}>
       {/* AuthProvider sous QueryClientProvider : il vide le cache à la déconnexion */}
 
-          <BrowserRouter>
-            <App />
-          </BrowserRouter>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
 
       {/* Les devtools ne sont incluses qu'en développement (retirées du build de production) */}
       <ReactQueryDevtools />

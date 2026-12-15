@@ -1,0 +1,198 @@
+/* ---------- Base : mobile (champs empilés, pleine largeur) ---------- */
+
+.filtres {
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-carte);
+  box-shadow: var(--ombre);
+  padding: var(--espace-16);
+  max-width: var(--largeur-max);
+  color: var(--couleur-texte);
+}
+
+.filtres__titre {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-8);
+  margin: 0 0 var(--espace-16);
+  font-size: var(--taille-etiquette);
+  line-height: var(--interligne-etiquette);
+  font-weight: var(--graisse-semi-grasse);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--couleur-texte-attenue);
+}
+
+.filtres__recherche {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-8);
+  height: var(--hauteur-bouton);
+  margin-bottom: var(--espace-24);
+  padding: 0 var(--espace-16);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure-champ);
+  border-radius: var(--rayon-bouton);
+}
+
+/* Le conteneur porte la bordure : c'est lui qui montre le focus de la charte */
+.filtres__recherche:focus-within {
+  border-color: var(--couleur-focus);
+  box-shadow: 0 0 0 4px rgba(31, 78, 95, 0.25);
+}
+
+/* Les icônes ne doivent pas se faire écraser par le champ */
+.filtres__recherche img,
+.filtres__titre img {
+  flex-shrink: 0;
+}
+
+.filtres__saisie-recherche {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: var(--couleur-texte);
+}
+
+/* Le halo est déjà sur le conteneur : on évite le doublon */
+.filtres__saisie-recherche:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.filtres__ligne {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+.champ__libelle {
+  padding: 0;
+  font-size: var(--taille-petit);
+  line-height: var(--interligne-petit);
+  font-weight: var(--graisse-semi-grasse);
+  color: var(--couleur-texte);
+}
+
+.champ__saisie {
+  width: 100%;
+  height: var(--hauteur-bouton);
+  padding: 0 var(--espace-16);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure-champ);
+  border-radius: var(--rayon-bouton);
+  font: inherit;
+  color: var(--couleur-texte);
+}
+
+.champ__saisie:focus-visible {
+  border-color: var(--couleur-focus);
+}
+
+/* On enlève le style par défaut du fieldset */
+.equipements {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.equipements__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-8);
+  margin-top: var(--espace-8);
+}
+
+.equipements__case {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-8);
+  height: var(--hauteur-bouton);
+  padding: 0 var(--espace-16);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure-champ);
+  border-radius: var(--rayon-bouton);
+  cursor: pointer;
+}
+
+.equipements__case input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--couleur-primaire);
+  border: var(--couleur-bordure-champ);
+  cursor: pointer;
+}
+
+/* Le bouton « + » n'existe pas sur mobile : tous les équipements sont déjà visibles */
+.equipements__plus {
+  display: none;
+}
+
+/* ---------- Bureau : à partir de 1024px (--point-de-rupture-desktop) ---------- */
+
+@media (min-width: 1024px) {
+  .filtres {
+    padding: var(--espace-24);
+  }
+
+  /* Les trois champs passent côte à côte, alignés par le haut (libellés sur la même ligne) */
+  .filtres__ligne {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--espace-24);
+  }
+
+  /* Quartier et capacité gardent une largeur fixe, comme sur la capture */
+  .filtres__ligne > .champ:nth-child(1) {
+    width: 200px;
+  }
+
+  .filtres__ligne > .champ:nth-child(2) {
+    width: 180px;
+  }
+
+  /* Les équipements prennent tout l'espace restant */
+  .equipements {
+    flex: 1;
+  }
+
+  /* Liste repliée : seuls les 3 premiers équipements sont visibles */
+  .equipements__case--extra {
+    display: none;
+  }
+
+  /* Liste dépliée : les autres réapparaissent (et passent à la ligne si besoin) */
+  .equipements--deplie .equipements__case--extra {
+    display: flex;
+  }
+
+  /* Le bouton « + » / « − » prend le même format que les cases */
+  .equipements__plus {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--hauteur-bouton);
+    height: var(--hauteur-bouton);
+    padding: 0 var(--espace-16);
+    background: var(--couleur-surface);
+    border: 1px solid var(--couleur-bordure-champ);
+    border-radius: var(--rayon-bouton);
+    font: inherit;
+    font-weight: var(--graisse-semi-grasse);
+    color: var(--couleur-texte);
+    cursor: pointer;
+  }
+
+  .equipements__plus:hover {
+    background: var(--couleur-fond-neutre);
+  }
+}

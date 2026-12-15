@@ -20,7 +20,7 @@ export type Equipement =
   | 'SCENE'
   | 'CUISINE'
   | 'VIDEOPROJECTEUR'
-  | ' SONORISATION'
+  | 'SONORISATION'
   | 'PMR'
   | 'PARKING'
   | 'WIFI'
@@ -29,7 +29,7 @@ export type Equipement =
 
 export type Statut = 'EN_ATTENTE' | 'VALIDEE' | 'REFUSEE' | 'ANNULEE';
 
-export type reservation = {
+export type Reservation = {
   id: number;
   salleId: number;
   salleNom: string;
@@ -47,6 +47,15 @@ export type reservation = {
   creeLe: string; // ISO 8601
   traiteLe: string;
   montant: number;
+};
+export type QuartierLibelle = {
+  id: number;
+  nom: string;
+};
+
+export type EquipementLibelle = {
+  code: Equipement;
+  libelle: string;
 };
 
 export type Creneau = {
@@ -116,7 +125,7 @@ export type TableauDeBord = {
   tauxOccupationParSalle: Record<number, number>; // salleId -> taux d'occupation en %
 };
 
-export type filtreSalles = {
+export type FiltreSalles = {
   q?: string;
   quartier?: Quartier;
   equipements?: Equipement[];

@@ -3,8 +3,7 @@
 // À écrire : Salle, Page<T>, Quartier, Equipement, Utilisateur, Reservation, Statut, Creneau,
 // TableauDeBord… Règle du cours : `type` partout, unions de littéraux plutôt que `enum`.
 
-export type Quartier = 'Centre-ville' | 'Les Tilleuls' | 'Bellevue' | 'Port-Neuf' | 'Saint-Martin'
-
+export type Quartier = 'Centre-ville' | 'Les Tilleuls' | 'Bellevue' | 'Port-Neuf' | 'Saint-Martin';
 
 export type Salle = {
   id: number;
@@ -15,9 +14,18 @@ export type Salle = {
   tarifHoraire: number;
   surface: number;
   description: string;
-}
+};
 
-export type Equipement = 'SCENE' | 'CUISINE' | 'VIDEOPROJECTEUR' | ' SONORISATION' | 'PMR' | 'PARKING' | 'WIFI'| 'TERRASSE' | 'JARDIN'
+export type Equipement =
+  | 'SCENE'
+  | 'CUISINE'
+  | 'VIDEOPROJECTEUR'
+  | ' SONORISATION'
+  | 'PMR'
+  | 'PARKING'
+  | 'WIFI'
+  | 'TERRASSE'
+  | 'JARDIN';
 
 export type Statut = 'EN_ATTENTE' | 'VALIDEE' | 'REFUSEE' | 'ANNULEE';
 
@@ -27,26 +35,25 @@ export type reservation = {
   salleNom: string;
   associationId: number;
   associationNom: string;
-  date:string;
+  date: string;
   heureDebut: string; // ISO 8601
   heureFin: string; // ISO 8601
   participants: number;
-  objet:string;
+  objet: string;
   besoin: string | null;
   statut: Statut;
   motifRefus: string | null;
   creeLe: string; // ISO 8601
   traiteLe: string;
   montant: number;
-}
+};
 
 export type Creneau = {
   date: string; // ISO 8601
   heureDebut: string; // ISO 8601
   heureFin: string; // ISO 8601
   statut: Statut;
-}
-
+};
 
 export type Page<T> = {
   contenu: T[];
@@ -74,7 +81,6 @@ export type DemandeInscription = {
   dateNaissance: string;
   telephone?: string;
 };
-
 
 export type Role = 'ASSOCIATION' | 'AGENT';
 
@@ -109,11 +115,11 @@ export type TableauDeBord = {
   tauxOccupationParSalle: Record<number, number>; // salleId -> taux d'occupation en %
 };
 
-export type filtreSalles ={
+export type filtreSalles = {
   q?: string;
   quartier?: Quartier;
   equipements?: Equipement[];
   capaciteMin?: number;
   disponibilite?: boolean;
   tri?: 'capacite' | 'tarif' | 'surface' | 'equipement';
-}
+};

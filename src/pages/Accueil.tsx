@@ -1,8 +1,14 @@
+import { EnTete } from '../composants/EnTete';
+
 // Page provisoire : à remplacer par le catalogue des salles.
 export function Accueil() {
   return (
-    <main>
-      <h1>Agora</h1>
-    </main>
+    <>
+      <EnTete />
+
+      <main>
+        <h1>Agora</h1>
+      </main>
+    </>
   );
 }

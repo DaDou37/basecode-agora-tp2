@@ -3,7 +3,9 @@
 // À écrire : Salle, Page<T>, Quartier, Equipement, Utilisateur, Reservation, Statut, Creneau,
 // TableauDeBord… Règle du cours : `type` partout, unions de littéraux plutôt que `enum`.
 
+
 export type Quartier = 'Centre-ville' | 'Les Tilleuls' | 'Bellevue' | 'Port-Neuf' | 'Saint-Martin';
+
 
 export type Salle = {
   id: number;
@@ -27,6 +29,9 @@ export type Equipement =
   | 'TERRASSE'
   | 'JARDIN';
 
+}
+
+
 export type Statut = 'EN_ATTENTE' | 'VALIDEE' | 'REFUSEE' | 'ANNULEE';
 
 export type reservation = {
@@ -40,6 +45,7 @@ export type reservation = {
   heureFin: string; // ISO 8601
   participants: number;
   objet: string;
+
   besoin: string | null;
   statut: Statut;
   motifRefus: string | null;
@@ -47,6 +53,7 @@ export type reservation = {
   traiteLe: string;
   montant: number;
 };
+
 
 export type Creneau = {
   date: string; // ISO 8601
@@ -82,6 +89,7 @@ export type DemandeInscription = {
   telephone?: string;
 };
 
+
 export type Role = 'ASSOCIATION' | 'AGENT';
 
 export type Utilisateur = {
@@ -116,6 +124,7 @@ export type TableauDeBord = {
 };
 
 export type filtreSalles = {
+> main
   q?: string;
   quartier?: Quartier;
   equipements?: Equipement[];

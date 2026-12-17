@@ -140,7 +140,7 @@ export function Recherche({ valeur, onChange }: Props) {
             <option value="">Tous les quartiers</option>
 
             {quartiers.map((quartier) => (
-              <option key={quartier.id} value={quartier.id}>
+              <option key={quartier.id} value={quartier.nom}>
                 {quartier.nom}
               </option>
             ))}
@@ -157,7 +157,7 @@ export function Recherche({ valeur, onChange }: Props) {
             className="champ__saisie"
             id="capacite"
             type="number"
-            min="0"
+            min="1"
             placeholder="Ex. 50"
             value={valeur.capaciteMin ?? ''}
             onChange={surCapacite}
